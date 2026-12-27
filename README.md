@@ -11,4 +11,4 @@ Oi! Sou a Mitsuzzx. Aqui guardo o que venho estudando sobre Assembly, engenharia
   <a href="https://mitsuzzx.github.io/reversing-portfolio/pages/anti-cheats.html"><img src="assets/game-security.svg" alt="Segurança em jogos" width="200"></a>
 </p>
 
-Desenhos feitos por mim em SVG. Site em HTML e CSS, sem dependências.
+Ilustrações em SVG feitas para o site. HTML e CSS, sem dependências.
