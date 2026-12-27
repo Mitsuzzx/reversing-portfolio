@@ -3,47 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ecece5">
-  <meta name="description" content="O caderno pessoal do Mitsuzzx sobre Assembly, engenharia reversa e segurança de software.">
-  <title>Mitsuzzx — caderno de engenharia reversa</title>
+  <meta name="theme-color" content="#090d0c">
+  <meta name="description" content="O caderno pessoal da Mitsuzzx sobre engenharia reversa, Assembly e segurança de jogos.">
+  <title>Mitsuzzx — caderno de reversa</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <header class="site-header">
     <nav class="nav wrap" aria-label="Navegação principal">
-      <a class="brand" href="index.html"><span class="brand-mark">M</span> mitsuzzx<span class="brand-dot">.</span></a>
-      <div class="nav-links"><a href="#sobre">Sobre</a><a href="#assuntos">Assuntos</a><a href="#ferramentas">Ferramentas</a><a href="https://github.com/Mitsuzzx" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
+      <a class="brand" href="index.html"><span class="brand-mark">M</span> MITSUZZX<span class="accent">_</span></a>
+      <div class="nav-links"><a href="#sobre">sobre</a><a href="#assuntos">assuntos</a><a href="https://github.com/Mitsuzzx" target="_blank" rel="noreferrer">github ↗</a></div>
     </nav>
   </header>
   <main id="conteudo">
     <section class="hero wrap">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot"></span> Meu caderno de engenharia reversa</p>
-        <h1>Oi, eu sou<br>o Mitsuzzx<span class="accent">.</span></h1>
-        <p class="hero-lead">Curto entender o que acontece por baixo do capô: Assembly, análise de binários, IDA Pro, Ghidra e segurança de jogos. Aqui vou juntando o que estudo e as coisas que acho interessantes.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#assuntos">Ver assuntos <span aria-hidden="true">↓</span></a><a class="button button-secondary" href="https://github.com/Mitsuzzx" target="_blank" rel="noreferrer">Meu GitHub <span aria-hidden="true">↗</span></a></div>
-        <p class="hero-caption">estudando, testando em laboratório e anotando</p>
+        <p class="eyebrow"><span class="status-dot"></span> caderno pessoal / engenharia reversa</p>
+        <h1>Oi, sou a<br>Mitsuzzx<span class="accent">_</span></h1>
+        <p class="hero-lead">Sou curiosa por Assembly, engenharia reversa e segurança de jogos. Aqui anoto o que estou aprendendo sobre binários, IDA Pro, Ghidra e proteções de aplicativos.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#assuntos">ver assuntos <span aria-hidden="true">↓</span></a><a class="button button-secondary" href="https://github.com/Mitsuzzx" target="_blank" rel="noreferrer">meu GitHub <span aria-hidden="true">↗</span></a></div>
       </div>
-      <figure class="hero-art"><img src="assets/hero-analysis.svg" alt="Ilustração de uma janela de análise de binário, com instruções e um gráfico de fluxo"><figcaption>notas de uma sessão de análise</figcaption></figure>
+      <figure class="hero-art"><img src="assets/hero-analysis.svg" alt="Ilustração de uma janela de análise de binário, com instruções e um gráfico de fluxo"><figcaption>notas de laboratório · em andamento</figcaption></figure>
     </section>
 
-    <section class="about-band" id="sobre"><div class="wrap about-inner"><p class="eyebrow">01 / Sobre</p><div><h2>Um site pra guardar o que vou aprendendo.</h2><p>Me interesso por como programas são construídos, como funcionam por dentro e como são protegidos. Esse site é um caderno público — vou melhorando e colocando projetos aqui conforme eles aparecem.</p></div><a class="text-arrow" href="pages/sobre.html">Mais sobre mim <span aria-hidden="true">↗</span></a></div></section>
+    <section class="about-strip" id="sobre"><div class="wrap about-inner"><span class="prompt">~/sobre $</span><p>Gosto de descobrir como os programas funcionam por dentro. Esse site é meu caderno público; vou atualizando conforme estudo e faço projetos.</p><a href="pages/sobre.html" aria-label="Leia mais sobre mim">mais sobre mim ↗</a></div></section>
 
     <section class="wrap topics" id="assuntos">
-      <div class="section-heading"><div><p class="eyebrow">02 / Assuntos que ando estudando</p><h2>Por onde tenho fuçado<span class="accent">?</span></h2></div><p class="section-note">Escolhe um tema pra abrir a página.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">~/estudos $ ls</p><h2>O que estou estudando<span class="accent">.</span></h2></div><span class="section-note">Escolhe um tema pra abrir.</span></div>
       <div class="topic-grid">
-        <a class="topic-card" href="pages/assembly.html"><img class="topic-art" src="assets/assembly.svg" alt="Ilustração de registradores e instruções Assembly" loading="lazy"><div class="topic-copy"><p class="topic-label">Baixo nível</p><h3>Assembly &amp; reversa</h3><p>Instruções, registradores e o caminho do código até o binário.</p><span class="card-link">Abrir página <span aria-hidden="true">↗</span></span></div></a>
-        <a class="topic-card" href="pages/ida-ghidra.html"><img class="topic-art" src="assets/disassemblers.svg" alt="Ilustração de uma interface de análise de binários" loading="lazy"><div class="topic-copy"><p class="topic-label">Ferramentas</p><h3>IDA Pro &amp; Ghidra</h3><p>Dois programas que uso pra navegar por funções e entender binários.</p><span class="card-link">Abrir página <span aria-hidden="true">↗</span></span></div></a>
-        <a class="topic-card" href="pages/protecoes.html"><img class="topic-art" src="assets/app-protection.svg" alt="Ilustração de camadas protegendo uma aplicação" loading="lazy"><div class="topic-copy"><p class="topic-label">Aplicativos</p><h3>Promon &amp; proteções</h3><p>Curiosidade sobre anti-tamper e como apps tentam proteger sua integridade.</p><span class="card-link">Abrir página <span aria-hidden="true">↗</span></span></div></a>
-        <a class="topic-card" href="pages/anti-cheats.html"><img class="topic-art" src="assets/game-security.svg" alt="Ilustração de um controle e sinais de telemetria de jogo" loading="lazy"><div class="topic-copy"><p class="topic-label">Jogos</p><h3>Anti-cheats</h3><p>O lado defensivo: integridade do jogo e partidas mais justas.</p><span class="card-link">Abrir página <span aria-hidden="true">↗</span></span></div></a>
+        <a class="topic-card" href="pages/assembly.html"><img class="topic-art" src="assets/assembly.svg" alt="Registradores e instruções Assembly" loading="lazy"><div class="topic-copy"><span class="topic-label">baixo nível</span><h3>Assembly &amp; reversa</h3><p>Instruções, registradores e o caminho do código até o binário.</p><span class="card-link">abrir página <b>↗</b></span></div></a>
+        <a class="topic-card" href="pages/ida-ghidra.html"><img class="topic-art" src="assets/disassemblers.svg" alt="Janela de análise de binário" loading="lazy"><div class="topic-copy"><span class="topic-label">ferramentas</span><h3>IDA Pro &amp; Ghidra</h3><p>Ferramentas pra navegar por funções e entender binários.</p><span class="card-link">abrir página <b>↗</b></span></div></a>
+        <a class="topic-card" href="pages/protecoes.html"><img class="topic-art" src="assets/app-protection.svg" alt="Camadas protegendo um aplicativo" loading="lazy"><div class="topic-copy"><span class="topic-label">aplicativos</span><h3>Promon &amp; proteções</h3><p>Curiosidade sobre anti-tamper e integridade de apps.</p><span class="card-link">abrir página <b>↗</b></span></div></a>
+        <a class="topic-card" href="pages/anti-cheats.html"><img class="topic-art" src="assets/game-security.svg" alt="Controle ligado a um servidor de jogo" loading="lazy"><div class="topic-copy"><span class="topic-label">jogos</span><h3>Anti-cheats</h3><p>O lado defensivo: segurança e partidas mais justas.</p><span class="card-link">abrir página <b>↗</b></span></div></a>
       </div>
     </section>
 
-    <section class="tools-band" id="ferramentas"><div class="wrap tools-inner"><div><p class="eyebrow">03 / Na minha bancada</p><h2>Ferramentas e temas</h2><p class="tools-note">Coisas que estou aprendendo a usar ou quero conhecer melhor.</p></div><div class="tool-tags"><span>IDA Pro</span><span>Ghidra</span><span>Assembly</span><span>Debugging</span><span>C / C++</span><span>Windows internals</span></div></div></section>
-
-    <section class="wrap boundary"><span class="boundary-mark" aria-hidden="true">↳</span><p>Faço testes em software meu ou onde tenho autorização. Não publico bypass de proteção nem cheat pra usar em jogo dos outros.</p><a href="pages/sobre.html#limites">Sobre isso <span aria-hidden="true">↗</span></a></section>
+    <section class="wrap bench"><div><span class="prompt">~/bancada $ cat interesses.txt</span><p>Assembly · IDA Pro · Ghidra · debugging · segurança de jogos</p></div><span class="lab-note">Testes só em laboratório ou com autorização.</span></section>
   </main>
-  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="index.html"><span class="brand-mark">M</span> mitsuzzx<span class="brand-dot">.</span></a><span>Um site pessoal, feito aos poucos.</span><a href="https://github.com/Mitsuzzx" target="_blank" rel="noreferrer">GitHub ↗</a></div></footer>
+  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="index.html"><span class="brand-mark">M</span> MITSUZZX<span class="accent">_</span></a><span>feito aos poucos, por mim</span><a href="https://github.com/Mitsuzzx" target="_blank" rel="noreferrer">github ↗</a></div></footer>
 </body>
 </html>
