@@ -1,11 +1,7 @@
 # Mitsuzzx
 
-Esse é meu site pessoal. Tenho estudado engenharia reversa, Assembly, IDA Pro e Ghidra. Também me interesso por proteções de aplicativos e segurança de jogos.
+Meu caderno pessoal sobre Assembly, engenharia reversa e segurança de software.
 
-As páginas do site ficam em `pages/`; o visual está em `styles.css`.
+O site está em [mitsuzzx.github.io/reversing-portfolio](https://mitsuzzx.github.io/reversing-portfolio/). Os desenhos são arquivos SVG do próprio projeto; não depende de imagens externas.
 
-## Publicar no GitHub Pages
-
-Em **Settings → Pages**, escolha **GitHub Actions** como fonte. Depois disso, cada atualização na branch `main` publica o site automaticamente.
-
-As fotos vêm do Unsplash e precisam de internet para carregar.
+Feito em HTML e CSS, sem build nem dependências.
