@@ -1,7 +1,43 @@
 <!doctype html>
 <html lang="pt-BR">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ecece5"><meta name="description" content="Interesse do Mitsuzzx em proteção de aplicativos e anti-tamper."><title>Promon &amp; proteções — Mitsuzzx</title><link rel="stylesheet" href="../styles.css"></head>
-<body><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><nav class="nav wrap" aria-label="Navegação principal"><a class="brand" href="../index.html"><span class="brand-mark">M</span> mitsuzzx<span class="brand-dot">.</span></a><div class="nav-links"><a href="../index.html#sobre">Sobre</a><a href="../index.html#assuntos">Assuntos</a><a href="../index.html#ferramentas">Ferramentas</a><a href="https://github.com/Mitsuzzx" target="_blank" rel="noreferrer">GitHub ↗</a></div></nav></header>
-<main id="conteudo" class="page-wrap"><div class="page-top"><div class="breadcrumbs"><a href="../index.html">Início</a> / Proteções</div><div class="page-heading"><div><p class="eyebrow">Aplicativos · Em estudo</p><h1>Promon &amp; proteções</h1><p>Tenho curiosidade em como ferramentas anti-tamper tentam perceber alterações e proteger um aplicativo.</p></div><img class="page-image" src="../assets/app-protection.svg" alt="Camadas ilustradas em volta de um aplicativo"></div></div>
-<article class="article"><h2>O que é anti-tamper?</h2><p>É o nome dado a técnicas que ajudam um app a perceber se foi modificado ou se está rodando num ambiente inesperado. Promon é uma das soluções comerciais nessa área. O objetivo geral é dificultar alterações e ajudar a proteger o app e os dados de quem usa.</p><h2>O que me interessa estudar</h2><p>Quero entender os conceitos por trás dessas proteções, as decisões de arquitetura e como avaliar software de forma responsável. Isso significa usar projetos próprios, laboratórios e documentação pública — não testar em aplicativos de outras pessoas sem autorização.</p><div class="article-note"><strong>Limite:</strong> esta página é sobre o tema, não um tutorial de bypass. Não vou publicar instruções pra contornar a proteção de um app.</div><div class="page-nav"><a href="ida-ghidra.html">← IDA Pro &amp; Ghidra</a><a href="anti-cheats.html">Anti-cheats →</a></div></article></main>
-<footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="../index.html"><span class="brand-mark">M</span> mitsuzzx<span class="brand-dot">.</span></a><span>Um site pessoal, feito aos poucos.</span><a href="https://github.com/Mitsuzzx" target="_blank" rel="noreferrer">GitHub ↗</a></div></footer></body></html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080a0b">
+  <meta name="description" content="Estudos da Mitsuzzx sobre proteção de aplicativos e conceitos anti-tamper.">
+  <title>Promon &amp; proteções — Mitsuzzx</title>
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=site-v2">
+  <link rel="stylesheet" href="../topic-pages.css?v=site-v2">
+</head>
+<body class="topic-page">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header"><nav class="nav" aria-label="Navegação principal">
+    <a class="brand" href="../index.html"><span class="brand-mark">M</span> MITSUZZX<span class="accent">_</span></a>
+    <div class="nav-links"><a href="../index.html">terminal</a><a href="sobre.html">sobre mim</a><a href="https://github.com/Mitsuzzx" target="_blank" rel="noreferrer">github ↗</a></div>
+  </nav></header>
+  <main id="conteudo" class="topic-main">
+    <div class="topic-breadcrumbs"><a href="../index.html">início</a><span>/</span><span>estudos</span><span>/</span><span>proteções</span></div>
+    <section class="topic-hero">
+      <div><p class="topic-kicker">03 · segurança de aplicativos · em estudo</p><h1>Defesa em camadas.</h1>
+        <p class="topic-lede">Tenho curiosidade em como soluções anti-tamper — incluindo produtos como Promon — ajudam a proteger aplicativos e a identificar alterações inesperadas.</p>
+        <div class="topic-tags"><span>anti-tamper</span><span>integridade</span><span>arquitetura defensiva</span></div>
+      </div>
+      <figure class="topic-visual"><img src="../assets/app-protection.svg" alt="Camadas de proteção ilustradas ao redor de um aplicativo"><figcaption><span>estudos / protecoes.md</span><span>anotação 03</span></figcaption></figure>
+    </section>
+    <div class="topic-content">
+      <article class="topic-article">
+        <section class="topic-card"><span class="topic-number">01 /</span><div><h2>O que significa anti-tamper</h2><p>É um conjunto de mecanismos que pode ajudar um aplicativo a perceber modificações ou condições de execução inesperadas. Essas técnicas fazem parte de uma estratégia de defesa maior: proteger o app, reduzir abuso e preservar dados de quem usa.</p></div></section>
+        <section class="topic-card"><span class="topic-number">02 /</span><div><h2>O que quero entender</h2><ul><li>Como as equipes pensam sobre integridade e risco.</li><li>Como avaliar comportamento em um laboratório controlado.</li><li>Como documentar limitações e evitar conclusões precipitadas.</li></ul><p>O tema me interessa pelo lado da engenharia e das decisões de arquitetura, não como uma corrida para contornar proteções.</p></div></section>
+        <section class="topic-card"><span class="topic-number">03 /</span><div><h2>Pesquisa com limites claros</h2><p>Uso projetos próprios, ambientes de laboratório e documentação pública. Testar em um aplicativo de terceiros exige autorização explícita; curiosidade, sozinha, não é permissão.</p></div></section>
+        <nav class="page-nav" aria-label="Navegação entre assuntos"><a href="ida-ghidra.html">← IDA Pro &amp; Ghidra</a><a href="anti-cheats.html">Segurança em jogos →</a></nav>
+      </article>
+      <aside class="topic-aside">
+        <section class="topic-side-card"><h2 class="topic-side-label">mapa rápido</h2><nav class="topic-side-links"><a href="assembly.html">Assembly</a><a href="ida-ghidra.html">Análise de binários</a><a href="protecoes.html">Proteções de apps</a><a href="anti-cheats.html">Anti-cheats</a></nav></section>
+        <section class="topic-side-card topic-callout"><strong>Sobre esta página</strong><p>É uma introdução conceitual. Não contém instruções para contornar a proteção de aplicativos.</p></section>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer topic-footer"><div class="footer-inner"><a class="brand" href="../index.html"><span class="brand-mark">M</span> MITSUZZX<span class="accent">_</span></a><span>pesquisa em ambiente autorizado</span><a href="https://github.com/Mitsuzzx" target="_blank" rel="noreferrer">github ↗</a></div></footer>
+</body>
+</html>

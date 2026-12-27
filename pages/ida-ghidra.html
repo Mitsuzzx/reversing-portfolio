@@ -1,7 +1,43 @@
 <!doctype html>
 <html lang="pt-BR">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ecece5"><meta name="description" content="Anotações do Mitsuzzx sobre IDA Pro e Ghidra."><title>IDA Pro &amp; Ghidra — Mitsuzzx</title><link rel="stylesheet" href="../styles.css"></head>
-<body><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><nav class="nav wrap" aria-label="Navegação principal"><a class="brand" href="../index.html"><span class="brand-mark">M</span> mitsuzzx<span class="brand-dot">.</span></a><div class="nav-links"><a href="../index.html#sobre">Sobre</a><a href="../index.html#assuntos">Assuntos</a><a href="../index.html#ferramentas">Ferramentas</a><a href="https://github.com/Mitsuzzx" target="_blank" rel="noreferrer">GitHub ↗</a></div></nav></header>
-<main id="conteudo" class="page-wrap"><div class="page-top"><div class="breadcrumbs"><a href="../index.html">Início</a> / IDA Pro &amp; Ghidra</div><div class="page-heading"><div><p class="eyebrow">Ferramentas · Em estudo</p><h1>IDA Pro &amp; Ghidra</h1><p>São ferramentas que ajudam a navegar por um binário e enxergar funções, referências e instruções num lugar só.</p></div><img class="page-image" src="../assets/disassemblers.svg" alt="Janela de análise com funções e pseudocódigo"></div></div>
-<article class="article"><h2>O que elas fazem</h2><p>Um disassembler transforma bytes em instruções legíveis; o decompiler tenta montar uma versão aproximada em pseudocódigo. Os dois ajudam a explorar um arquivo compilado, mas não adivinham a intenção de quem escreveu o programa.</p><p>Tenho curiosidade em aprender os atalhos, organizar funções e seguir referências sem me perder no meio do binário. A parte mais legal é comparar a interpretação da ferramenta com um exemplo cujo código eu conheço.</p><h2>Minhas anotações</h2><ul><li>Começar com programas pequenos feitos por mim.</li><li>Conferir arquitetura, strings e referências antes de renomear funções.</li><li>Tratar o pseudocódigo como pista, não como resposta final.</li></ul><div class="article-note"><strong>Pra lembrar:</strong> IDA Pro é comercial; Ghidra é gratuito e open source. Cada ferramenta tem seus próprios termos e recursos.</div><div class="page-nav"><a href="assembly.html">← Assembly</a><a href="protecoes.html">Proteções de apps →</a></div></article></main>
-<footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="../index.html"><span class="brand-mark">M</span> mitsuzzx<span class="brand-dot">.</span></a><span>Um site pessoal, feito aos poucos.</span><a href="https://github.com/Mitsuzzx" target="_blank" rel="noreferrer">GitHub ↗</a></div></footer></body></html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080a0b">
+  <meta name="description" content="Como a Mitsuzzx estuda análise de binários com IDA Pro e Ghidra.">
+  <title>IDA Pro &amp; Ghidra — Mitsuzzx</title>
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=site-v2">
+  <link rel="stylesheet" href="../topic-pages.css?v=site-v2">
+</head>
+<body class="topic-page">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header"><nav class="nav" aria-label="Navegação principal">
+    <a class="brand" href="../index.html"><span class="brand-mark">M</span> MITSUZZX<span class="accent">_</span></a>
+    <div class="nav-links"><a href="../index.html">terminal</a><a href="sobre.html">sobre mim</a><a href="https://github.com/Mitsuzzx" target="_blank" rel="noreferrer">github ↗</a></div>
+  </nav></header>
+  <main id="conteudo" class="topic-main">
+    <div class="topic-breadcrumbs"><a href="../index.html">início</a><span>/</span><span>estudos</span><span>/</span><span>ferramentas</span></div>
+    <section class="topic-hero">
+      <div><p class="topic-kicker">02 · análise de binários · em estudo</p><h1>Investigar sem perder o fio.</h1>
+        <p class="topic-lede">IDA Pro e Ghidra ajudam a navegar por funções, referências e instruções. Para mim, são mapas para explorar um binário — não respostas automáticas.</p>
+        <div class="topic-tags"><span>disassembler</span><span>decompiler</span><span>análise estática</span></div>
+      </div>
+      <figure class="topic-visual"><img src="../assets/disassemblers.svg" alt="Janela ilustrada com funções e pseudocódigo"><figcaption><span>estudos / ida-ghidra.md</span><span>anotação 02</span></figcaption></figure>
+    </section>
+    <div class="topic-content">
+      <article class="topic-article">
+        <section class="topic-card"><span class="topic-number">01 /</span><div><h2>Uma leitura aproximada</h2><p>O disassembler transforma bytes em instruções legíveis. O decompiler tenta montar uma versão aproximada em pseudocódigo. Nenhum deles recupera perfeitamente as intenções de quem escreveu o programa: nomes, tipos e estruturas podem ser inferidos ou estar ausentes.</p></div></section>
+        <section class="topic-card"><span class="topic-number">02 /</span><div><h2>Meu fluxo de análise</h2><ul><li>Começar por um executável pequeno que eu mesma compilei.</li><li>Conferir arquitetura, strings e referências antes de renomear funções.</li><li>Seguir uma chamada por vez e registrar o que observei.</li><li>Comparar o pseudocódigo com as instruções quando algo não fecha.</li></ul></div></section>
+        <section class="topic-card"><span class="topic-number">03 /</span><div><h2>Ferramenta não é conclusão</h2><p>IDA Pro é uma ferramenta comercial; Ghidra é gratuita e open source. As duas têm recursos e fluxos diferentes. O mais importante é tratar o resultado como uma hipótese e validar com evidências do próprio programa.</p></div></section>
+        <nav class="page-nav" aria-label="Navegação entre assuntos"><a href="assembly.html">← Assembly</a><a href="protecoes.html">Proteções de apps →</a></nav>
+      </article>
+      <aside class="topic-aside">
+        <section class="topic-side-card"><h2 class="topic-side-label">no caderno</h2><nav class="topic-side-links"><a href="assembly.html">Assembly</a><a href="ida-ghidra.html">IDA Pro &amp; Ghidra</a><a href="protecoes.html">Anti-tamper</a><a href="anti-cheats.html">Segurança em jogos</a></nav></section>
+        <section class="topic-side-card topic-callout"><strong>Primeiro, contexto</strong><p>Um binário de teste conhecido é melhor para aprender do que analisar software alheio sem autorização.</p></section>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer topic-footer"><div class="footer-inner"><a class="brand" href="../index.html"><span class="brand-mark">M</span> MITSUZZX<span class="accent">_</span></a><span>ferramentas para investigar</span><a href="https://github.com/Mitsuzzx" target="_blank" rel="noreferrer">github ↗</a></div></footer>
+</body>
+</html>

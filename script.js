@@ -27,11 +27,13 @@ if (conversation && conversationOutput && form && input) {
     'anti-cheats': { title: 'Anti-cheats', href: 'pages/anti-cheats.html', summary: 'O lado defensivo da segurança em jogos.' },
     jogos: { title: 'Anti-cheats', href: 'pages/anti-cheats.html', summary: 'O lado defensivo da segurança em jogos.' }
   };
-  const aliases = { 'ida-ghidra': 'ida', promon: 'promon', protecoes: 'promon', 'anti-cheats': 'anti-cheats', jogos: 'anti-cheats' };
+  const aliases = { 'ida-ghidra': 'ida', ghidra: 'ida', promon: 'promon', protecoes: 'promon', 'anti-cheats': 'anti-cheats', jogos: 'anti-cheats' };
   const changedFiles = [
-    { name: 'index.html', detail: 'Divide a janela em terminal e painel lateral de workspace.' },
-    { name: 'terminal-changes.css', detail: 'Cria o layout maior e a prévia de código responsiva.' },
-    { name: 'script.js', detail: 'Anima trechos ilustrativos conforme os comandos enviados.' }
+    { name: 'index.html', detail: 'Amplia a janela e organiza terminal e editor lado a lado.' },
+    { name: 'script.js', detail: 'Digita uma prévia de código ao vivo para cada comando.' },
+    { name: 'terminal-changes.css', detail: 'Dá mais espaço ao editor e adapta o layout ao celular.' },
+    { name: 'topic-pages.css', detail: 'Define o novo visual das páginas de estudo.' },
+    { name: 'pages/*.html', detail: 'Refaz apresentação, Assembly, ferramentas, proteções e anti-cheats.' }
   ];
   const workspaceScenes = {
     github: {
@@ -91,6 +93,11 @@ if (conversation && conversationOutput && form && input) {
       file: 'workspace.log',
       lines: ['# comando recebido', '> aguardando retorno...', '', 'Este painel é uma simulação visual.'],
       link: ''
+    },
+    clear: {
+      file: 'terminal/reset.log',
+      lines: ['> clear', 'limpando histórico visual...', 'workspace pronto para o próximo comando.'],
+      link: ''
     }
   };
   let skipTyping = reducedMotion;
@@ -115,6 +122,7 @@ if (conversation && conversationOutput && form && input) {
 
   const scrollToEnd = () => { conversation.scrollTop = conversation.scrollHeight; };
   const sceneForCommand = (command) => {
+    if (command === 'clear') return workspaceScenes.clear;
     if (command === 'github') return workspaceScenes.github;
     if (command === 'git diff' || command === 'diff') return workspaceScenes.diff;
     if (command === 'help' || command === '?') return workspaceScenes.help;
@@ -160,10 +168,18 @@ if (conversation && conversationOutput && form && input) {
       number.textContent = String(index + 1);
       const text = document.createElement('span');
       text.className = 'code-line-text';
-      text.textContent = line || ' ';
       row.append(number, text);
       codeLines.append(row);
-      if (!reducedMotion && !skipTyping) await new Promise((resolve) => window.setTimeout(resolve, 65));
+      if (!line) {
+        text.textContent = ' ';
+      } else {
+        for (const character of line) {
+          if (currentRun !== workspaceRun) return;
+          text.textContent += character;
+          if (!reducedMotion && !skipTyping) await new Promise((resolve) => window.setTimeout(resolve, 9));
+        }
+      }
+      if (!reducedMotion && !skipTyping) await new Promise((resolve) => window.setTimeout(resolve, 55));
     }
 
     if (currentRun !== workspaceRun) return;
@@ -317,6 +333,7 @@ if (conversation && conversationOutput && form && input) {
     addTopicLinks(listing.body);
     addChangeDisclosure(listing.body);
     introDone = true;
+    skipTyping = reducedMotion;
     if (skipIntroButton) skipIntroButton.hidden = true;
     setStatus('ready', 'Mitsuzzx está pronta', 'pode mandar um comando...', 'pronta');
     resolveIntro();
@@ -327,8 +344,9 @@ if (conversation && conversationOutput && form && input) {
     if (!command) return;
     if (command === 'clear') {
       conversationOutput.replaceChildren();
-      hideWorkspace();
-      setStatus('ready', 'Mitsuzzx está pronta', 'terminal limpo · pode continuar', 'pronta');
+      setStatus('executing', 'Mitsuzzx está executando', 'limpando o histórico...', 'executando');
+      await showWorkspace(sceneForCommand(command));
+      setStatus('ready', 'Mitsuzzx está pronta', 'histórico limpo · pode continuar', 'pronta');
       return;
     }
     setStatus('thinking', 'Mitsuzzx está pensando', 'lendo seu comando...', 'pensando');

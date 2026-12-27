@@ -1,7 +1,43 @@
 <!doctype html>
 <html lang="pt-BR">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ecece5"><meta name="description" content="O interesse do Mitsuzzx pela segurança defensiva em jogos."><title>Anti-cheats — Mitsuzzx</title><link rel="stylesheet" href="../styles.css"></head>
-<body><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><nav class="nav wrap" aria-label="Navegação principal"><a class="brand" href="../index.html"><span class="brand-mark">M</span> mitsuzzx<span class="brand-dot">.</span></a><div class="nav-links"><a href="../index.html#sobre">Sobre</a><a href="../index.html#assuntos">Assuntos</a><a href="../index.html#ferramentas">Ferramentas</a><a href="https://github.com/Mitsuzzx" target="_blank" rel="noreferrer">GitHub ↗</a></div></nav></header>
-<main id="conteudo" class="page-wrap"><div class="page-top"><div class="breadcrumbs"><a href="../index.html">Início</a> / Anti-cheats</div><div class="page-heading"><div><p class="eyebrow">Jogos · Segurança</p><h1>Anti-cheats</h1><p>Gosto de pensar no lado defensivo: como proteger o jogo e manter a partida justa sem atrapalhar quem está jogando direito.</p></div><img class="page-image" src="../assets/game-security.svg" alt="Controle de jogo ligado a um servidor"></div></div>
-<article class="article"><h2>Segurança em jogos</h2><p>Um jogo online não pode confiar cegamente em tudo que acontece no computador do jogador. Parte do trabalho é decidir o que validar no servidor, o que observar no cliente e como investigar sinais de abuso sem punir gente inocente.</p><h2>O que acho interessante</h2><ul><li>Como jogos validam ações e estado da partida.</li><li>O equilíbrio entre detecção, desempenho e privacidade.</li><li>Como reduzir falsos positivos e tratar denúncias com cuidado.</li></ul><p>Pra mim, é um problema interessante de arquitetura e defesa. Qualquer teste deve ficar em ambiente próprio e autorizado, sem mexer em partidas públicas.</p><div class="article-note"><strong>Não é um guia de cheat:</strong> não publico métodos pra burlar anti-cheat ou ganhar vantagem em jogo.</div><div class="page-nav"><a href="protecoes.html">← Proteções de apps</a><a href="../index.html#assuntos">Voltar aos assuntos →</a></div></article></main>
-<footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="../index.html"><span class="brand-mark">M</span> mitsuzzx<span class="brand-dot">.</span></a><span>Um site pessoal, feito aos poucos.</span><a href="https://github.com/Mitsuzzx" target="_blank" rel="noreferrer">GitHub ↗</a></div></footer></body></html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080a0b">
+  <meta name="description" content="O interesse da Mitsuzzx por arquitetura defensiva e segurança em jogos.">
+  <title>Anti-cheats &amp; segurança em jogos — Mitsuzzx</title>
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=site-v2">
+  <link rel="stylesheet" href="../topic-pages.css?v=site-v2">
+</head>
+<body class="topic-page">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header"><nav class="nav" aria-label="Navegação principal">
+    <a class="brand" href="../index.html"><span class="brand-mark">M</span> MITSUZZX<span class="accent">_</span></a>
+    <div class="nav-links"><a href="../index.html">terminal</a><a href="sobre.html">sobre mim</a><a href="https://github.com/Mitsuzzx" target="_blank" rel="noreferrer">github ↗</a></div>
+  </nav></header>
+  <main id="conteudo" class="topic-main">
+    <div class="topic-breadcrumbs"><a href="../index.html">início</a><span>/</span><span>estudos</span><span>/</span><span>segurança em jogos</span></div>
+    <section class="topic-hero">
+      <div><p class="topic-kicker">04 · jogos · segurança defensiva</p><h1>Partidas justas começam na arquitetura.</h1>
+        <p class="topic-lede">Gosto de pensar em como proteger um jogo sem atrapalhar quem está jogando direito: o que validar, como responder a sinais de abuso e como evitar punir gente inocente.</p>
+        <div class="topic-tags"><span>cliente &amp; servidor</span><span>integridade</span><span>privacidade</span></div>
+      </div>
+      <figure class="topic-visual"><img src="../assets/game-security.svg" alt="Controle de jogo conectado a um servidor"><figcaption><span>estudos / anti-cheats.md</span><span>anotação 04</span></figcaption></figure>
+    </section>
+    <div class="topic-content">
+      <article class="topic-article">
+        <section class="topic-card"><span class="topic-number">01 /</span><div><h2>O cliente não sabe tudo</h2><p>Em um jogo online, o computador de quem joga não deve ser a única fonte de verdade. Parte da lógica pode ser validada no servidor para reduzir oportunidades de abuso e manter o estado da partida consistente.</p></div></section>
+        <section class="topic-card"><span class="topic-number">02 /</span><div><h2>Defesa também é experiência</h2><ul><li>Equilibrar detecção com desempenho e privacidade.</li><li>Investigar sinais sem tratar um alerta como prova automática.</li><li>Reduzir falsos positivos e ter cuidado ao lidar com denúncias.</li><li>Projetar sistemas que falhem de forma previsível e segura.</li></ul></div></section>
+        <section class="topic-card"><span class="topic-number">03 /</span><div><h2>Aprender sem afetar partidas</h2><p>Meu interesse é arquitetura defensiva. Qualquer experimento fica em projetos próprios ou ambientes de teste autorizados — nunca em partidas públicas ou contra outras pessoas.</p></div></section>
+        <nav class="page-nav" aria-label="Navegação entre assuntos"><a href="protecoes.html">← Proteções de apps</a><a href="sobre.html">sobre mim →</a></nav>
+      </article>
+      <aside class="topic-aside">
+        <section class="topic-side-card"><h2 class="topic-side-label">outros temas</h2><nav class="topic-side-links"><a href="assembly.html">Assembly</a><a href="ida-ghidra.html">IDA Pro &amp; Ghidra</a><a href="protecoes.html">Anti-tamper</a><a href="sobre.html">Sobre mim</a></nav></section>
+        <section class="topic-side-card topic-callout"><strong>Jogo limpo</strong><p>Este espaço não ensina a burlar anti-cheats nem a obter vantagem em partidas.</p></section>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer topic-footer"><div class="footer-inner"><a class="brand" href="../index.html"><span class="brand-mark">M</span> MITSUZZX<span class="accent">_</span></a><span>interesse pela defesa, não pelo abuso</span><a href="https://github.com/Mitsuzzx" target="_blank" rel="noreferrer">github ↗</a></div></footer>
+</body>
+</html>
