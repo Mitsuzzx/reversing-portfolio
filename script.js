@@ -1,147 +1,192 @@
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const output = document.querySelector('#terminal-output');
+const terminalContent = document.querySelector('#terminal-content');
+const commandInput = document.querySelector('#terminal-input');
+const commandForm = document.querySelector('#terminal-form');
+const skipButton = document.querySelector('#skip-intro');
 
-const revealItems = document.querySelectorAll('.reveal');
-if (reducedMotion || !('IntersectionObserver' in window)) {
-  revealItems.forEach((item) => item.classList.add('is-visible'));
-} else {
-  const observer = new IntersectionObserver((entries, currentObserver) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        currentObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  revealItems.forEach((item) => observer.observe(item));
-}
-
-const canvas = document.querySelector('#particle-field');
-const context = canvas?.getContext('2d');
-if (canvas && context && !reducedMotion) {
-  let width = 0;
-  let height = 0;
-  let frame = 0;
-  let particles = [];
-  const pointer = { x: -1000, y: -1000 };
-
-  const resizeCanvas = () => {
-    const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
-    width = window.innerWidth;
-    height = window.innerHeight;
-    canvas.width = Math.round(width * pixelRatio);
-    canvas.height = Math.round(height * pixelRatio);
-    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-    const count = Math.min(58, Math.max(22, Math.floor(width / 22)));
-    particles = Array.from({ length: count }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.24,
-      vy: (Math.random() - 0.5) * 0.24,
-      radius: Math.random() * 1.3 + 0.5
-    }));
+if (output && terminalContent && commandInput && commandForm) {
+  const pages = {
+    assembly: { title: 'Assembly & reversa', href: 'pages/assembly.html', detail: 'Instruções, registradores e o caminho do código até o binário.' },
+    ida: { title: 'IDA Pro & Ghidra', href: 'pages/ida-ghidra.html', detail: 'Ferramentas pra navegar por funções e entender binários.' },
+    ghidra: { title: 'IDA Pro & Ghidra', href: 'pages/ida-ghidra.html', detail: 'Ferramentas pra navegar por funções e entender binários.' },
+    promon: { title: 'Promon & proteções', href: 'pages/protecoes.html', detail: 'Curiosidade sobre anti-tamper e integridade de aplicativos.' },
+    protecoes: { title: 'Promon & proteções', href: 'pages/protecoes.html', detail: 'Curiosidade sobre anti-tamper e integridade de aplicativos.' },
+    'anti-cheats': { title: 'Anti-cheats', href: 'pages/anti-cheats.html', detail: 'O lado defensivo da segurança de jogos.' },
+    jogos: { title: 'Anti-cheats', href: 'pages/anti-cheats.html', detail: 'O lado defensivo da segurança de jogos.' }
   };
 
-  const drawParticles = () => {
-    context.clearRect(0, 0, width, height);
-    for (let i = 0; i < particles.length; i += 1) {
-      const particle = particles[i];
-      particle.x += particle.vx;
-      particle.y += particle.vy;
-      if (particle.x < 0 || particle.x > width) particle.vx *= -1;
-      if (particle.y < 0 || particle.y > height) particle.vy *= -1;
-      context.beginPath();
-      context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
-      context.fillStyle = 'rgba(183, 239, 101, 0.5)';
-      context.fill();
+  const transcript = [
+    { command: 'whoami', lines: ['Mitsuzzx', 'curiosa por tecnologia, jogos e pelo que acontece por baixo do capô.'] },
+    { command: 'cat sobre.md', lines: ['Oi! Esse é meu caderno pessoal.', 'Anoto aqui o que venho estudando sobre engenharia reversa e segurança de software.'] },
+    { command: 'ls ./estudos', files: ['assembly', 'ida-ghidra', 'protecoes', 'anti-cheats'] },
+    { command: 'cat agora.txt', lines: ['Aprendendo, testando em laboratório e documentando.', 'Os links abaixo abrem as páginas de cada assunto.'] }
+  ];
 
-      for (let j = i + 1; j < particles.length; j += 1) {
-        const other = particles[j];
-        const dx = particle.x - other.x;
-        const dy = particle.y - other.y;
-        const distance = Math.hypot(dx, dy);
-        if (distance < 112) {
-          context.beginPath();
-          context.moveTo(particle.x, particle.y);
-          context.lineTo(other.x, other.y);
-          context.strokeStyle = `rgba(130, 183, 75, ${0.16 * (1 - distance / 112)})`;
-          context.stroke();
-        }
-      }
+  let skipAnimation = reducedMotion;
+  let introFinished = false;
+  let finishIntro;
+  const introPromise = new Promise((resolve) => { finishIntro = resolve; });
+  const pause = (duration) => new Promise((resolve) => window.setTimeout(resolve, skipAnimation ? 0 : duration));
 
-      const pointerDistance = Math.hypot(particle.x - pointer.x, particle.y - pointer.y);
-      if (pointerDistance < 135) {
-        context.beginPath();
-        context.moveTo(particle.x, particle.y);
-        context.lineTo(pointer.x, pointer.y);
-        context.strokeStyle = `rgba(183, 239, 101, ${0.27 * (1 - pointerDistance / 135)})`;
-        context.stroke();
-      }
-    }
-    frame = window.requestAnimationFrame(drawParticles);
+  const scrollToBottom = () => {
+    terminalContent.scrollTop = terminalContent.scrollHeight;
   };
 
-  resizeCanvas();
-  drawParticles();
-  window.addEventListener('resize', resizeCanvas, { passive: true });
-  window.addEventListener('pointermove', (event) => {
-    pointer.x = event.clientX;
-    pointer.y = event.clientY;
-  }, { passive: true });
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      window.cancelAnimationFrame(frame);
+  const addEntry = () => {
+    const entry = document.createElement('article');
+    entry.className = 'terminal-entry';
+    output.append(entry);
+    return entry;
+  };
+
+  const addCommand = (entry, command, animated) => new Promise(async (resolve) => {
+    const echo = document.createElement('p');
+    echo.className = 'command-echo';
+    const prompt = document.createElement('span');
+    prompt.className = 'shell-prompt';
+    prompt.innerHTML = '<span>mitsuzzx</span><b>@</b>lab <em>~</em> <strong>❯</strong>';
+    const typed = document.createElement('span');
+    echo.append(prompt, document.createTextNode(' '), typed);
+    entry.append(echo);
+    if (animated && !skipAnimation) {
+      for (const character of command) {
+        typed.textContent += character;
+        scrollToBottom();
+        await pause(34);
+      }
     } else {
-      drawParticles();
+      typed.textContent = command;
     }
+    resolve();
   });
-}
 
-const terminalForm = document.querySelector('#terminal-form');
-const terminalInput = document.querySelector('#terminal-input');
-const terminalHistory = document.querySelector('#terminal-history');
-
-if (terminalForm && terminalInput && terminalHistory) {
-  const commands = {
-    help: { text: 'comandos: help · sobre · estudos · github · clear' },
-    sobre: { text: 'sou a Mitsuzzx; esse é meu caderno de estudos.', href: 'pages/sobre.html', label: 'abrir sobre mim ↗' },
-    estudos: { text: 'Assembly, IDA Pro, Ghidra, Promon e segurança de jogos.', href: '#assuntos', label: 'ver assuntos ↓' },
-    github: { text: 'meus projetos e repositórios:', href: 'https://github.com/Mitsuzzx', label: 'github.com/Mitsuzzx ↗', external: true }
+  const addTextLines = async (entry, lines, animated) => {
+    const result = document.createElement('div');
+    result.className = 'command-result';
+    entry.append(result);
+    for (const text of lines) {
+      const line = document.createElement('div');
+      line.textContent = text;
+      result.append(line);
+      scrollToBottom();
+      if (animated) await pause(160);
+    }
   };
 
-  terminalForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const command = terminalInput.value.trim().toLowerCase();
+  const addTopicList = (entry, animated) => {
+    const list = document.createElement('div');
+    list.className = 'result-list';
+    entry.append(list);
+    for (const [key, page] of Object.entries(pages).filter(([key]) => ['assembly', 'ida', 'promon', 'anti-cheats'].includes(key))) {
+      const line = document.createElement('div');
+      line.className = 'result-item';
+      const link = document.createElement('a');
+      link.href = page.href;
+      link.textContent = `${key}/`;
+      line.append(link, document.createTextNode(`  ${page.detail}`));
+      list.append(line);
+      scrollToBottom();
+      if (animated) await pause(110);
+    }
+  };
+
+  const addPageResult = async (entry, key) => {
+    const page = pages[key];
+    const result = document.createElement('div');
+    result.className = 'command-result';
+    const heading = document.createElement('span');
+    heading.className = 'result-heading';
+    heading.textContent = `./${key} — ${page.title}`;
+    const detail = document.createElement('div');
+    detail.textContent = page.detail;
+    const link = document.createElement('a');
+    link.className = 'result-link';
+    link.href = page.href;
+    link.textContent = 'abrir página ↗';
+    result.append(heading, detail, link);
+    entry.append(result);
+  };
+
+  const printIntroItem = async (item, animated) => {
+    const entry = addEntry();
+    await addCommand(entry, item.command, animated);
+    if (item.files) {
+      await addTopicList(entry, animated);
+    } else {
+      await addTextLines(entry, item.lines, animated);
+    }
+  };
+
+  const runIntro = async () => {
+    for (const item of transcript) await printIntroItem(item, true);
+    introFinished = true;
+    skipButton.hidden = true;
+    finishIntro();
+    scrollToBottom();
+  };
+
+  skipButton?.addEventListener('click', () => {
+    skipAnimation = true;
+    skipButton.textContent = 'carregando...';
+  });
+
+  const executeCommand = async (rawCommand) => {
+    const command = rawCommand.trim().replace(/\s+/g, ' ').toLowerCase();
     if (!command) return;
     if (command === 'clear') {
-      terminalHistory.replaceChildren();
-      terminalInput.value = '';
+      output.replaceChildren();
       return;
     }
 
-    const line = document.createElement('p');
-    const prompt = document.createElement('span');
-    prompt.className = 'term-prompt';
-    prompt.textContent = '➜';
-    line.append(prompt, document.createTextNode(` ${command}`));
-    terminalHistory.append(line);
-
-    const response = document.createElement('p');
-    response.className = 'term-output';
-    const result = Object.hasOwn(commands, command) ? commands[command] : null;
-    response.append(document.createTextNode(result ? result.text : `comando não encontrado: ${command}. digita 'help'.`));
-    if (result?.href) {
-      response.append(document.createTextNode(' '));
+    const entry = addEntry();
+    await addCommand(entry, rawCommand.trim(), false);
+    if (command === 'help') {
+      await addTextLines(entry, ['comandos disponíveis:', 'whoami · cat sobre.md · ls ./estudos', 'cat agora.txt · open <assunto> · help · clear'], false);
+    } else if (command === 'whoami') {
+      await addTextLines(entry, ['Mitsuzzx', 'curiosa por tecnologia, jogos e pelo que acontece por baixo do capô.'], false);
+    } else if (command === 'cat sobre.md' || command === 'cat ~/sobre.md') {
+      await addTextLines(entry, ['Oi! Esse é meu caderno pessoal.', 'Anoto aqui o que venho estudando sobre engenharia reversa e segurança de software.'], false);
+    } else if (command === 'cat agora.txt' || command === 'cat ~/agora.txt') {
+      await addTextLines(entry, ['Aprendendo, testando em laboratório e documentando.', 'Os links abaixo abrem as páginas de cada assunto.'], false);
+    } else if (command === 'ls' || command === 'ls ./estudos' || command === 'ls ~/estudos') {
+      await addTopicList(entry, false);
+    } else if (command.startsWith('open ')) {
+      const key = command.slice(5).replace(/\.html$/, '').replace(/\/$/, '');
+      if (pages[key]) await addPageResult(entry, key);
+      else await addTextLines(entry, [`não encontrei "${key}". usa ls ./estudos pra ver os assuntos.`], false);
+    } else if (command === 'github') {
+      const result = document.createElement('div');
+      result.className = 'command-result';
+      result.append(document.createTextNode('meus repositórios: '));
       const link = document.createElement('a');
-      link.href = result.href;
-      link.textContent = result.label;
-      if (result.external) {
-        link.target = '_blank';
-        link.rel = 'noreferrer';
-      }
-      response.append(link);
+      link.className = 'result-link';
+      link.href = 'https://github.com/Mitsuzzx';
+      link.target = '_blank';
+      link.rel = 'noreferrer';
+      link.textContent = 'github.com/Mitsuzzx ↗';
+      result.append(link);
+      entry.append(result);
+    } else {
+      await addTextLines(entry, [`comando não encontrado: ${command}`, "digita 'help' pra ver o que funciona por aqui."], false);
     }
-    terminalHistory.append(response);
-    terminalInput.value = '';
-    terminalHistory.scrollIntoView({ block: 'nearest', behavior: reducedMotion ? 'auto' : 'smooth' });
+    scrollToBottom();
+  };
+
+  runIntro();
+  commandForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const command = commandInput.value;
+    commandInput.value = '';
+    if (!introFinished) {
+      skipAnimation = true;
+      await introPromise;
+    }
+    await executeCommand(command);
+    commandInput.focus();
+  });
+
+  terminalContent.addEventListener('click', (event) => {
+    if (event.target === terminalContent || event.target.classList.contains('terminal-session')) commandInput.focus();
   });
 }
