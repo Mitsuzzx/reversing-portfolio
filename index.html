@@ -7,8 +7,9 @@
   <meta name="description" content="Terminal interativo da Mitsuzzx — conheça seus estudos em engenharia reversa, Assembly e segurança de jogos.">
   <title>Mitsuzzx — terminal</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=terminal-ui-2">
-  <script src="script.js?v=terminal-ui-2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=terminal-ui-3">
+  <link rel="stylesheet" href="terminal-effects.css?v=terminal-ui-3">
+  <script src="script.js?v=terminal-ui-3" defer></script>
 </head>
 <body class="home-page">
   <a class="skip-link" href="#command-input">Pular para o terminal</a>
@@ -22,6 +23,21 @@
       <div class="terminal-main">
         <div class="conversation" id="conversation" aria-label="Histórico do terminal">
           <div class="conversation-output" id="conversation-output"></div>
+        </div>
+        <div class="assistant-status" id="assistant-status" data-state="thinking" role="status" aria-live="polite">
+          <div class="mascot" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="presentation">
+              <g class="mascot-sparkles" fill="#e8ffad"><rect x="5" y="11" width="3" height="3"/><rect x="39" y="9" width="3" height="3"/><rect x="42" y="30" width="2" height="2"/><rect x="4" y="34" width="2" height="2"/></g>
+              <g class="mascot-arms" fill="#a9d95d"><rect x="4" y="22" width="5" height="9"/><rect x="39" y="22" width="5" height="9"/></g>
+              <path fill="#7da846" d="M22 5h4v7h-4z"/><rect x="19" y="3" width="10" height="3" fill="#d9ff72"/>
+              <path fill="#d9ff72" d="M12 13h24v4h4v18h-4v4H12v-4H8V17h4z"/>
+              <path fill="#1b2416" d="M15 21h5v7h-5zM28 21h5v7h-5z"/>
+              <path fill="#91bc50" d="M20 31h8v3h-8zM15 39h7v4h-7zM26 39h7v4h-7z"/>
+              <rect class="mascot-cheek" x="11" y="29" width="4" height="3" fill="#f29b83"/><rect class="mascot-cheek" x="33" y="29" width="4" height="3" fill="#f29b83"/>
+            </svg>
+          </div>
+          <div class="status-copy"><span class="status-title" id="status-title">Mitsuzzx está pensando<span class="status-dots"><i></i><i></i><i></i></span></span><span class="status-detail" id="status-detail">preparando o caderno...</span></div>
+          <span class="status-chip" id="status-chip">iniciando</span>
         </div>
         <form class="composer" id="terminal-form" autocomplete="off">
           <label class="composer-prompt" for="command-input" aria-hidden="true">&gt;</label>

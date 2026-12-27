@@ -3,6 +3,10 @@ const conversationOutput = document.querySelector('#conversation-output');
 const form = document.querySelector('#terminal-form');
 const input = document.querySelector('#command-input');
 const skipIntroButton = document.querySelector('#skip-intro');
+const statusPanel = document.querySelector('#assistant-status');
+const statusTitle = document.querySelector('#status-title');
+const statusDetail = document.querySelector('#status-detail');
+const statusChip = document.querySelector('#status-chip');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 if (conversation && conversationOutput && form && input) {
@@ -21,6 +25,19 @@ if (conversation && conversationOutput && form && input) {
   let resolveIntro;
   const introReady = new Promise((resolve) => { resolveIntro = resolve; });
   const wait = (ms) => new Promise((resolve) => window.setTimeout(resolve, skipTyping ? 0 : ms));
+
+  const setStatus = (state, title, detail, chip) => {
+    if (!statusPanel || !statusTitle || !statusDetail || !statusChip) return;
+    statusPanel.dataset.state = state;
+    statusTitle.replaceChildren(document.createTextNode(title));
+    const dots = document.createElement('span');
+    dots.className = 'status-dots';
+    dots.setAttribute('aria-hidden', 'true');
+    for (let index = 0; index < 3; index += 1) dots.append(document.createElement('i'));
+    statusTitle.append(dots);
+    statusDetail.textContent = detail;
+    statusChip.textContent = chip;
+  };
 
   const scrollToEnd = () => { conversation.scrollTop = conversation.scrollHeight; };
 
@@ -105,18 +122,23 @@ if (conversation && conversationOutput && form && input) {
   };
 
   const startup = async () => {
+    setStatus('thinking', 'Mitsuzzx está pensando', 'preparando o caderno...', 'pensando');
     const about = makeTurn('cat ~/sobre.md');
+    setStatus('executing', 'Mitsuzzx está executando', 'cat ~/sobre.md', 'executando');
     await typeCommand(about.commandText, 'cat ~/sobre.md');
+    setStatus('thinking', 'Mitsuzzx está pensando', 'organizando minhas anotações...', 'pensando');
     await renderResponse(about.body, [
       'Oi, sou a Mitsuzzx. Estudo engenharia reversa, Assembly e segurança de software.',
       'Gosto de entender como os programas funcionam por dentro — de análise de binários a proteções de aplicativos e jogos.',
       'Esse terminal é meu portfólio. Você pode explorar os assuntos com comandos ou pelos links.'
     ], true);
     const listing = makeTurn('ls ./estudos');
+    setStatus('executing', 'Mitsuzzx está executando', 'ls ./estudos', 'executando');
     await typeCommand(listing.commandText, 'ls ./estudos');
     addTopicLinks(listing.body);
     introDone = true;
     if (skipIntroButton) skipIntroButton.hidden = true;
+    setStatus('ready', 'Mitsuzzx está pronta', 'pode mandar um comando...', 'pronta');
     resolveIntro();
   };
 
@@ -125,18 +147,22 @@ if (conversation && conversationOutput && form && input) {
     if (!command) return;
     if (command === 'clear') {
       conversationOutput.replaceChildren();
+      setStatus('ready', 'Mitsuzzx está pronta', 'terminal limpo · pode continuar', 'pronta');
       return;
     }
+    setStatus('thinking', 'Mitsuzzx está pensando', 'lendo seu comando...', 'pensando');
+    await new Promise((resolve) => window.setTimeout(resolve, reducedMotion ? 0 : 420));
+    setStatus('executing', 'Mitsuzzx está executando', command, 'executando');
     const { body } = makeTurn(raw.trim());
     if (command === 'help' || command === '?') {
       addParagraph(body, 'Comandos disponíveis: whoami · ls ./estudos · cat sobre.md · cat <assunto>.md · open <assunto> · github · clear');
       addParagraph(body, 'Exemplos: cat assembly.md · open ghidra · open anti-cheats');
     } else if (command === 'whoami') {
-      await renderResponse(body, ['Mitsuzzx — curiosa por tecnologia, jogos e pelo que acontece por baixo do capô.', 'Esse é meu caderno pessoal de estudos.'], false);
+      await renderResponse(body, ['Mitsuzzx — curiosa por tecnologia, jogos e pelo que acontece por baixo do capô.', 'Esse é meu caderno pessoal de estudos.'], true);
     } else if (['ls', 'ls estudos', 'ls ./estudos', 'ls ~/estudos'].includes(command)) {
       addTopicLinks(body);
     } else if (['cat sobre.md', 'cat ~/sobre.md', 'cat readme.md'].includes(command)) {
-      await renderResponse(body, ['Oi, sou a Mitsuzzx. Estudo engenharia reversa, Assembly e segurança de software.', 'Gosto de entender como os programas funcionam por dentro.'], false);
+      await renderResponse(body, ['Oi, sou a Mitsuzzx. Estudo engenharia reversa, Assembly e segurança de software.', 'Gosto de entender como os programas funcionam por dentro.'], true);
       const link = document.createElement('a');
       link.href = 'pages/sobre.html';
       link.textContent = 'mais sobre mim ↗';
@@ -160,11 +186,12 @@ if (conversation && conversationOutput && form && input) {
       addParagraph(body, "Digita help pra ver o que dá pra explorar por aqui.");
     }
     scrollToEnd();
+    setStatus('ready', 'Mitsuzzx está pronta', 'pode mandar outro comando...', 'pronta');
   };
 
   skipIntroButton?.addEventListener('click', () => {
     skipTyping = true;
-    skipIntroButton.textContent = 'carregando...';
+    skipIntroButton.textContent = 'pulando...';
   });
 
   const startupPromise = startup();
