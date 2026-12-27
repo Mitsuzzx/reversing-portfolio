@@ -46,7 +46,7 @@ if (terminalForm && terminalInput && terminalHistory) {
 
     const response = document.createElement('p');
     response.className = 'term-output';
-    const result = commands[command];
+    const result = Object.hasOwn(commands, command) ? commands[command] : null;
     response.append(document.createTextNode(result ? result.text : `comando não encontrado: ${command}. digita 'help'.`));
     if (result?.href) {
       response.append(document.createTextNode(' '));
@@ -61,6 +61,6 @@ if (terminalForm && terminalInput && terminalHistory) {
     }
     terminalHistory.append(response);
     terminalInput.value = '';
-    terminalHistory.scrollIntoView({ block: 'nearest', behavior: reducedMotion ? 'instant' : 'smooth' });
+    terminalHistory.scrollIntoView({ block: 'nearest', behavior: reducedMotion ? 'auto' : 'smooth' });
   });
 }
