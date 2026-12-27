@@ -15,6 +15,13 @@ if (output && terminalContent && commandInput && commandForm) {
     'anti-cheats': { title: 'Anti-cheats', href: 'pages/anti-cheats.html', detail: 'O lado defensivo da segurança de jogos.' },
     jogos: { title: 'Anti-cheats', href: 'pages/anti-cheats.html', detail: 'O lado defensivo da segurança de jogos.' }
   };
+  const fileAliases = { 'ida-ghidra': 'ida', protecoes: 'promon', promon: 'promon', 'anti-cheats': 'anti-cheats', jogos: 'anti-cheats' };
+  const notes = {
+    assembly: 'Estou estudando instruções, registradores e fluxo de controle, usando programas pequenos que eu mesma compilei.',
+    ida: 'Quero aprender a navegar por funções, referências e pseudocódigo, sempre conferindo o que a ferramenta sugere.',
+    promon: 'Tenho curiosidade sobre anti-tamper e integridade de aplicativos. Pesquisas desse tipo ficam em laboratório e com autorização.',
+    'anti-cheats': 'Me interessa o lado defensivo: validação, integridade e como evitar falsos positivos em jogos.'
+  };
 
   const transcript = [
     { command: 'whoami', lines: ['Mitsuzzx', 'curiosa por tecnologia, jogos e pelo que acontece por baixo do capô.'] },
@@ -40,14 +47,26 @@ if (output && terminalContent && commandInput && commandForm) {
     return entry;
   };
 
+  const makePrompt = () => {
+    const prompt = document.createElement('span');
+    prompt.className = 'shell-prompt';
+    const user = document.createElement('span');
+    user.textContent = 'mitsuzzx';
+    const host = document.createElement('b');
+    host.textContent = '@';
+    const home = document.createElement('em');
+    home.textContent = '~';
+    const arrow = document.createElement('strong');
+    arrow.textContent = '❯';
+    prompt.append(user, host, document.createTextNode('lab '), home, document.createTextNode(' '), arrow);
+    return prompt;
+  };
+
   const addCommand = (entry, command, animated) => new Promise(async (resolve) => {
     const echo = document.createElement('p');
     echo.className = 'command-echo';
-    const prompt = document.createElement('span');
-    prompt.className = 'shell-prompt';
-    prompt.innerHTML = '<span>mitsuzzx</span><b>@</b>lab <em>~</em> <strong>❯</strong>';
     const typed = document.createElement('span');
-    echo.append(prompt, document.createTextNode(' '), typed);
+    echo.append(makePrompt(), document.createTextNode(' '), typed);
     entry.append(echo);
     if (animated && !skipAnimation) {
       for (const character of command) {
@@ -74,11 +93,12 @@ if (output && terminalContent && commandInput && commandForm) {
     }
   };
 
-  const addTopicList = (entry, animated) => {
+  const addTopicList = async (entry, animated) => {
     const list = document.createElement('div');
     list.className = 'result-list';
     entry.append(list);
-    for (const [key, page] of Object.entries(pages).filter(([key]) => ['assembly', 'ida', 'promon', 'anti-cheats'].includes(key))) {
+    for (const key of ['assembly', 'ida', 'promon', 'anti-cheats']) {
+      const page = pages[key];
       const line = document.createElement('div');
       line.className = 'result-item';
       const link = document.createElement('a');
@@ -99,7 +119,7 @@ if (output && terminalContent && commandInput && commandForm) {
     heading.className = 'result-heading';
     heading.textContent = `./${key} — ${page.title}`;
     const detail = document.createElement('div');
-    detail.textContent = page.detail;
+    detail.textContent = notes[key] || page.detail;
     const link = document.createElement('a');
     link.className = 'result-link';
     link.href = page.href;
@@ -111,11 +131,8 @@ if (output && terminalContent && commandInput && commandForm) {
   const printIntroItem = async (item, animated) => {
     const entry = addEntry();
     await addCommand(entry, item.command, animated);
-    if (item.files) {
-      await addTopicList(entry, animated);
-    } else {
-      await addTextLines(entry, item.lines, animated);
-    }
+    if (item.files) await addTopicList(entry, animated);
+    else await addTextLines(entry, item.lines, animated);
   };
 
   const runIntro = async () => {
@@ -142,7 +159,7 @@ if (output && terminalContent && commandInput && commandForm) {
     const entry = addEntry();
     await addCommand(entry, rawCommand.trim(), false);
     if (command === 'help') {
-      await addTextLines(entry, ['comandos disponíveis:', 'whoami · cat sobre.md · ls ./estudos', 'cat agora.txt · open <assunto> · help · clear'], false);
+      await addTextLines(entry, ['comandos disponíveis:', 'whoami · cat sobre.md · ls ./estudos', 'cat <assunto>.md · open <assunto> · github · clear'], false);
     } else if (command === 'whoami') {
       await addTextLines(entry, ['Mitsuzzx', 'curiosa por tecnologia, jogos e pelo que acontece por baixo do capô.'], false);
     } else if (command === 'cat sobre.md' || command === 'cat ~/sobre.md') {
@@ -151,10 +168,16 @@ if (output && terminalContent && commandInput && commandForm) {
       await addTextLines(entry, ['Aprendendo, testando em laboratório e documentando.', 'Os links abaixo abrem as páginas de cada assunto.'], false);
     } else if (command === 'ls' || command === 'ls ./estudos' || command === 'ls ~/estudos') {
       await addTopicList(entry, false);
-    } else if (command.startsWith('open ')) {
-      const key = command.slice(5).replace(/\.html$/, '').replace(/\/$/, '');
+    } else if (command.startsWith('cat ')) {
+      const file = command.slice(4).replace(/^\.\//, '').replace(/\.md$/, '');
+      const key = fileAliases[file] || file;
       if (pages[key]) await addPageResult(entry, key);
-      else await addTextLines(entry, [`não encontrei "${key}". usa ls ./estudos pra ver os assuntos.`], false);
+      else await addTextLines(entry, [`arquivo não encontrado: ${file}`, "usa 'ls ./estudos' pra listar as notas."], false);
+    } else if (command.startsWith('open ')) {
+      const subject = command.slice(5).replace(/\.html$/, '').replace(/\/$/, '');
+      const key = fileAliases[subject] || subject;
+      if (pages[key]) await addPageResult(entry, key);
+      else await addTextLines(entry, [`não encontrei "${subject}". usa ls ./estudos pra ver os assuntos.`], false);
     } else if (command === 'github') {
       const result = document.createElement('div');
       result.className = 'command-result';
