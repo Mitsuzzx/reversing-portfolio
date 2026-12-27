@@ -20,6 +20,11 @@ if (conversation && conversationOutput && form && input) {
     jogos: { title: 'Anti-cheats', href: 'pages/anti-cheats.html', summary: 'O lado defensivo da segurança em jogos.' }
   };
   const aliases = { 'ida-ghidra': 'ida', promon: 'promon', protecoes: 'promon', 'anti-cheats': 'anti-cheats', jogos: 'anti-cheats' };
+  const changedFiles = [
+    { name: 'index.html', detail: 'Adiciona a mascote e o indicador de estado ao terminal.' },
+    { name: 'terminal-effects.css', detail: 'Anima a mascote de forma diferente enquanto pensa, executa e fica pronta.' },
+    { name: 'script.js', detail: 'Atualiza o estado visual durante a introdução e os comandos.' }
+  ];
   let skipTyping = reducedMotion;
   let introDone = false;
   let resolveIntro;
@@ -104,6 +109,46 @@ if (conversation && conversationOutput && form && input) {
     scrollToEnd();
   };
 
+  const addChangeDisclosure = (container) => {
+    const disclosure = document.createElement('details');
+    disclosure.className = 'change-disclosure';
+    const summary = document.createElement('summary');
+    const title = document.createElement('span');
+    title.className = 'change-summary-title';
+    title.textContent = 'Mascote e indicador de atividade';
+    const meta = document.createElement('span');
+    meta.className = 'change-summary-meta';
+    meta.textContent = `${changedFiles.length} arquivos · abrir prévia`;
+    summary.append(title, meta);
+
+    const list = document.createElement('div');
+    list.className = 'change-list';
+    for (const file of changedFiles) {
+      const item = document.createElement('div');
+      item.className = 'change-file';
+      const heading = document.createElement('div');
+      heading.className = 'change-file-head';
+      const name = document.createElement('code');
+      name.className = 'change-file-name';
+      name.textContent = file.name;
+      const badge = document.createElement('span');
+      badge.className = 'change-badge';
+      badge.textContent = 'atualizado';
+      const detail = document.createElement('p');
+      detail.textContent = file.detail;
+      heading.append(name, badge);
+      item.append(heading, detail);
+      list.append(item);
+    }
+
+    const note = document.createElement('div');
+    note.className = 'change-disclosure-note';
+    note.textContent = 'Prévia da última atualização do site; este terminal não edita arquivos.';
+    disclosure.append(summary, list, note);
+    container.append(disclosure);
+    scrollToEnd();
+  };
+
   const renderResponse = async (container, lines, animated) => {
     for (const line of lines) {
       addParagraph(container, line);
@@ -136,6 +181,7 @@ if (conversation && conversationOutput && form && input) {
     setStatus('executing', 'Mitsuzzx está executando', 'ls ./estudos', 'executando');
     await typeCommand(listing.commandText, 'ls ./estudos');
     addTopicLinks(listing.body);
+    addChangeDisclosure(listing.body);
     introDone = true;
     if (skipIntroButton) skipIntroButton.hidden = true;
     setStatus('ready', 'Mitsuzzx está pronta', 'pode mandar um comando...', 'pronta');
@@ -155,8 +201,11 @@ if (conversation && conversationOutput && form && input) {
     setStatus('executing', 'Mitsuzzx está executando', command, 'executando');
     const { body } = makeTurn(raw.trim());
     if (command === 'help' || command === '?') {
-      addParagraph(body, 'Comandos disponíveis: whoami · ls ./estudos · cat sobre.md · cat <assunto>.md · open <assunto> · github · clear');
-      addParagraph(body, 'Exemplos: cat assembly.md · open ghidra · open anti-cheats');
+      addParagraph(body, 'Comandos disponíveis: whoami · ls ./estudos · cat sobre.md · cat <assunto>.md · open <assunto> · github · git diff · clear');
+      addParagraph(body, 'Exemplos: cat assembly.md · open ghidra · open anti-cheats · git diff');
+    } else if (command === 'git diff' || command === 'diff') {
+      addParagraph(body, 'Prévia da última atualização visual:');
+      addChangeDisclosure(body);
     } else if (command === 'whoami') {
       await renderResponse(body, ['Mitsuzzx — curiosa por tecnologia, jogos e pelo que acontece por baixo do capô.', 'Esse é meu caderno pessoal de estudos.'], true);
     } else if (['ls', 'ls estudos', 'ls ./estudos', 'ls ~/estudos'].includes(command)) {
