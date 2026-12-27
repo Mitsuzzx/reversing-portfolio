@@ -15,6 +15,8 @@ const codeFileState = document.querySelector('#code-file-state');
 const codeLines = document.querySelector('#code-lines');
 const codeFooterStatus = document.querySelector('#code-footer-status');
 const codePanelLink = document.querySelector('#code-panel-link');
+const editorTabs = document.querySelector('#editor-tabs');
+const treeFiles = document.querySelectorAll('.tree-file');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 if (conversation && conversationOutput && form && input) {
@@ -29,11 +31,10 @@ if (conversation && conversationOutput && form && input) {
   };
   const aliases = { 'ida-ghidra': 'ida', ghidra: 'ida', promon: 'promon', protecoes: 'promon', 'anti-cheats': 'anti-cheats', jogos: 'anti-cheats' };
   const changedFiles = [
-    { name: 'index.html', detail: 'Amplia a janela e organiza terminal e editor lado a lado.' },
-    { name: 'script.js', detail: 'Digita uma prévia de código ao vivo para cada comando.' },
-    { name: 'terminal-changes.css', detail: 'Dá mais espaço ao editor e adapta o layout ao celular.' },
-    { name: 'topic-pages.css', detail: 'Define o novo visual das páginas de estudo.' },
-    { name: 'pages/*.html', detail: 'Refaz apresentação, Assembly, ferramentas, proteções e anti-cheats.' }
+    { name: 'index.html', detail: 'Adiciona árvore de arquivos e abas ao editor.' },
+    { name: 'script.js', detail: 'Conecta arquivos e abas aos comandos e colore os trechos digitados.' },
+    { name: 'terminal-changes.css', detail: 'Estiliza a árvore, abas, cores de sintaxe e cursor.' },
+    { name: 'README.md', detail: 'Documenta a navegação visual do editor.' }
   ];
   const workspaceScenes = {
     github: {
@@ -104,6 +105,8 @@ if (conversation && conversationOutput && form && input) {
   let introDone = false;
   let resolveIntro;
   let workspaceRun = 0;
+  let activeSceneKey = '';
+  const openSceneKeys = [];
   const introReady = new Promise((resolve) => { resolveIntro = resolve; });
   const wait = (ms) => new Promise((resolve) => window.setTimeout(resolve, skipTyping ? 0 : ms));
 
@@ -121,6 +124,58 @@ if (conversation && conversationOutput && form && input) {
   };
 
   const scrollToEnd = () => { conversation.scrollTop = conversation.scrollHeight; };
+  const renderEditorTabs = () => {
+    if (!editorTabs) return;
+    editorTabs.replaceChildren();
+    for (const key of openSceneKeys) {
+      const scene = workspaceScenes[key];
+      const tab = document.createElement('button');
+      tab.className = 'editor-tab';
+      tab.type = 'button';
+      tab.setAttribute('aria-pressed', String(key === activeSceneKey));
+      tab.classList.toggle('is-active', key === activeSceneKey);
+      tab.dataset.sceneKey = key;
+      const icon = document.createElement('span');
+      icon.className = `file-type-icon ${scene.file.endsWith('.json') ? 'type-json' : 'type-md'}`;
+      icon.textContent = scene.file.endsWith('.json') ? '{ }' : 'M';
+      const label = document.createElement('span');
+      label.textContent = scene.file.split('/').at(-1);
+      tab.append(icon, label);
+      tab.addEventListener('click', () => showWorkspace(scene));
+      editorTabs.append(tab);
+    }
+  };
+
+  const highlightSegments = (line, file) => {
+    if (!line) return [];
+    if (line.trim().startsWith('#') || line.trim().startsWith(';')) {
+      const prefixLength = line.trim().startsWith(';') ? line.indexOf(';') + 1 : line.indexOf('#') + 1;
+      return [
+        { text: line.slice(0, prefixLength), tone: 'punctuation' },
+        { text: line.slice(prefixLength), tone: 'comment' }
+      ];
+    }
+    if (file.endsWith('.json')) {
+      const match = line.match(/^(\s*)("(?:[^"\\]|\\.)+")(:\s*)("(?:[^"\\]|\\.)*"|[^,]+)(,?)$/);
+      if (match) return [
+        { text: match[1], tone: 'normal' },
+        { text: match[2], tone: 'key' },
+        { text: match[3], tone: 'punctuation' },
+        { text: match[4], tone: 'string' },
+        { text: match[5], tone: 'punctuation' }
+      ];
+    }
+    if (line.trimStart().startsWith('+')) return [{ text: line, tone: 'added' }];
+    if (line.trimStart().startsWith('-')) return [{ text: line, tone: 'removed' }];
+    const commandMatch = line.match(/^(\s*)(help|whoami|ls|cat|open|github|git diff)\b(.*)$/);
+    if (commandMatch) return [
+      { text: commandMatch[1], tone: 'normal' },
+      { text: commandMatch[2], tone: 'keyword' },
+      { text: commandMatch[3], tone: 'normal' }
+    ];
+    return [{ text: line, tone: 'normal' }];
+  };
+
   const sceneForCommand = (command) => {
     if (command === 'clear') return workspaceScenes.clear;
     if (command === 'github') return workspaceScenes.github;
@@ -141,6 +196,18 @@ if (conversation && conversationOutput && form && input) {
   const showWorkspace = async (scene) => {
     if (!codePanel || !workspaceLayout || !codeLines || !codeFileName || !codeFileState || !codeFooterStatus || !codePanelLink) return;
     const currentRun = ++workspaceRun;
+    const sceneKey = Object.keys(workspaceScenes).find((key) => workspaceScenes[key].file === scene.file) || 'shell';
+    activeSceneKey = sceneKey;
+    if (!openSceneKeys.includes(sceneKey)) {
+      openSceneKeys.push(sceneKey);
+      if (openSceneKeys.length > 5) openSceneKeys.shift();
+    }
+    renderEditorTabs();
+    treeFiles.forEach((button) => {
+      const isActive = button.dataset.sceneKey === sceneKey;
+      button.classList.toggle('is-active', isActive);
+      button.setAttribute('aria-pressed', String(isActive));
+    });
     codePanel.hidden = false;
     workspaceLayout.classList.add('has-editor');
     codePanel.dataset.state = 'writing';
@@ -162,7 +229,6 @@ if (conversation && conversationOutput && form && input) {
       if (currentRun !== workspaceRun) return;
       const row = document.createElement('span');
       row.className = 'code-line';
-      row.dataset.tone = line.trim().startsWith('#') ? 'comment' : /^(diff|[+>-])/.test(line.trim()) ? 'accent' : /"(?:user|interesses|repositorio|perfil)"/.test(line) ? 'string' : 'normal';
       const number = document.createElement('span');
       number.className = 'code-line-number';
       number.textContent = String(index + 1);
@@ -170,13 +236,19 @@ if (conversation && conversationOutput && form && input) {
       text.className = 'code-line-text';
       row.append(number, text);
       codeLines.append(row);
-      if (!line) {
+      const segments = highlightSegments(line, scene.file);
+      if (segments.length === 0) {
         text.textContent = ' ';
       } else {
-        for (const character of line) {
-          if (currentRun !== workspaceRun) return;
-          text.textContent += character;
-          if (!reducedMotion && !skipTyping) await new Promise((resolve) => window.setTimeout(resolve, 9));
+        for (const segment of segments) {
+          const token = document.createElement('span');
+          token.className = `code-token token-${segment.tone}`;
+          text.append(token);
+          for (const character of segment.text) {
+            if (currentRun !== workspaceRun) return;
+            token.textContent += character;
+            if (!reducedMotion && !skipTyping) await new Promise((resolve) => window.setTimeout(resolve, 9));
+          }
         }
       }
       if (!reducedMotion && !skipTyping) await new Promise((resolve) => window.setTimeout(resolve, 55));
@@ -195,6 +267,12 @@ if (conversation && conversationOutput && form && input) {
   };
 
   codePanelClose?.addEventListener('click', hideWorkspace);
+  treeFiles.forEach((button) => {
+    button.addEventListener('click', () => {
+      const scene = workspaceScenes[button.dataset.sceneKey];
+      if (scene) showWorkspace(scene);
+    });
+  });
 
   const makeTurn = (command) => {
     const turn = document.createElement('article');
